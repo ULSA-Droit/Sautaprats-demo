@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Los Sautaprats — Propositions de sites web · Myrkr</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f8f9ff; --white:#fff; --text:#0f0f23; --muted:#64748b; --border:#e2e8f0; --p1:#6366f1; --p2:#8b5cf6; --green:#10b981; --orange:#f59e0b; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--text); font-family:'Plus Jakarta Sans',sans-serif; font-weight:300; }
+
+  /* HEADER */
+  header { background:var(--white); border-bottom:1px solid var(--border); padding:0 56px; height:72px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:100; }
+  .header-logo { font-size:1.2rem; font-weight:800; background:linear-gradient(135deg,var(--p1),var(--p2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .header-right { display:flex; align-items:center; gap:16px; }
+  .header-tag { font-size:12px; color:var(--muted); }
+  .header-contact { background:linear-gradient(135deg,var(--p1),var(--p2)); color:#fff; padding:9px 20px; border:none; border-radius:6px; font-size:12px; font-weight:600; cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif; }
+
+  /* HERO */
+  .hero { padding:64px 56px 48px; }
+  .hero-eyebrow { font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--p1); font-weight:600; margin-bottom:12px; }
+  .hero-title { font-size:clamp(2rem,4vw,3rem); font-weight:800; letter-spacing:-1.5px; color:var(--text); margin-bottom:12px; }
+  .hero-sub { font-size:15px; color:var(--muted); line-height:1.7; max-width:620px; margin-bottom:28px; }
+
+  /* BANDEAU DISCLAIMER */
+  .disclaimer { display:flex; align-items:flex-start; gap:14px; background:#fffbeb; border:1.5px solid #fde68a; border-radius:12px; padding:16px 20px; margin:0 56px 48px; }
+  .disclaimer-icon { font-size:1.3rem; flex-shrink:0; margin-top:1px; }
+  .disclaimer-text { font-size:13px; color:#92400e; line-height:1.7; }
+  .disclaimer-text strong { font-weight:700; color:#78350f; }
+
+  /* GRILLE */
+  .demos { padding:0 56px 80px; }
+  .demos-section { margin-bottom:56px; }
+  .section-label { display:flex; align-items:center; gap:12px; margin-bottom:20px; }
+  .section-label h2 { font-size:14px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--muted); }
+  .section-label::after { content:''; flex:1; height:1px; background:var(--border); }
+
+  .demos-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .demos-grid.two-col { grid-template-columns:repeat(2,1fr); }
+
+  .demo-card { background:var(--white); border:1px solid var(--border); border-radius:16px; overflow:hidden; text-decoration:none; display:block; transition:all .3s; box-shadow:0 2px 8px rgba(0,0,0,0.04); }
+  .demo-card:hover { transform:translateY(-4px); box-shadow:0 12px 32px rgba(99,102,241,0.12); border-color:rgba(99,102,241,0.3); }
+
+  /* PREVIEW IFRAME */
+  .demo-preview-wrap { position:relative; height:240px; overflow:hidden; background:#f1f3fb; border-bottom:1px solid var(--border); }
+  .demo-iframe { width:1280px; height:900px; border:none; transform:scale(0.375); transform-origin:top left; pointer-events:none; }
+  .demo-preview-overlay { position:absolute; inset:0; cursor:pointer; z-index:1; }
+  .demo-preview-overlay:hover .preview-btn { opacity:1; transform:translate(-50%,-50%) scale(1); }
+  .preview-btn { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) scale(0.85); background:linear-gradient(135deg,var(--p1),var(--p2)); color:#fff; padding:10px 22px; border-radius:50px; font-size:12px; font-weight:700; opacity:0; transition:all .25s; white-space:nowrap; box-shadow:0 4px 16px rgba(99,102,241,0.4); font-family:'Plus Jakarta Sans',sans-serif; }
+  .demo-preview-bg { position:absolute; inset:0; background:rgba(15,15,35,0); transition:background .25s; }
+  .demo-preview-overlay:hover .demo-preview-bg { background:rgba(15,15,35,0.35); }
+
+  /* INFO */
+  .demo-info { padding:18px 20px; }
+  .demo-tags { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+  .demo-tag { font-size:10px; font-weight:600; padding:3px 10px; border-radius:50px; letter-spacing:0.5px; }
+  .tag-blue { background:#eff6ff; color:#2563eb; }
+  .tag-green { background:#f0fdf4; color:#16a34a; }
+  .tag-orange { background:#fff7ed; color:#ea580c; }
+  .tag-purple { background:#f5f3ff; color:#7c3aed; }
+  .tag-pink { background:#fdf2f8; color:#be185d; }
+  .tag-gray { background:#f8fafc; color:var(--muted); }
+  .demo-name { font-size:1rem; font-weight:700; color:var(--text); margin-bottom:4px; }
+  .demo-desc { font-size:12px; color:var(--muted); line-height:1.5; }
+  .demo-link { display:flex; align-items:center; justify-content:space-between; margin-top:14px; padding-top:12px; border-top:1px solid var(--border); }
+  .demo-link-text { font-size:11px; font-weight:600; color:var(--p1); }
+  .demo-link-arrow { font-size:11px; color:var(--p1); }
+
+  /* CARD ADMIN */
+  .demo-card.admin-card .demo-preview-wrap { background:#f8faff; }
+
+  /* FOOTER */
+  footer { background:var(--text); padding:36px 56px; display:flex; justify-content:space-between; align-items:center; }
+  .footer-logo { font-size:1.1rem; font-weight:800; background:linear-gradient(135deg,var(--p1),var(--p2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .footer-copy { font-size:12px; color:rgba(255,255,255,0.3); }
+  .footer-contact { font-size:12px; color:rgba(255,255,255,0.5); }
+
+  @media(max-width:1000px) {
+    header, .hero, .disclaimer, .demos { padding-left:20px; padding-right:20px; }
+    .disclaimer { margin:0 20px 32px; }
+    .demos-grid, .demos-grid.two-col { grid-template-columns:1fr; }
+    footer { padding:28px 20px; flex-direction:column; gap:12px; text-align:center; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-logo">Myrkr</div>
+  <div class="header-right">
+    <span class="header-tag">Propositions pour Los Sautaprats · Nay 64</span>
+    <button class="header-contact">📞 Nous contacter</button>
+  </div>
+</header>
+
+<div class="hero">
+  <p class="hero-eyebrow">Propositions Myrkr · Los Sautaprats</p>
+  <h2 class="hero-title">5 maquettes pour votre club</h2>
+  <p class="hero-sub">Voici les différentes directions de design que nous vous proposons. Chaque maquette est cliquable et entièrement navigable. Elles sont personnalisables à 100% — couleurs, textes, photos, structure — selon vos préférences.</p>
+</div>
+
+<div class="disclaimer">
+  <span class="disclaimer-icon">⚠️</span>
+  <div class="disclaimer-text">
+    <strong>Ces sites sont des maquettes de démonstration.</strong> Les contenus (textes, photos, tarifs, horaires) sont des exemples fictifs et devront être remplacés par vos vraies informations. Les formulaires de contact, boutons d'inscription et liens ne sont pas fonctionnels dans ces démos. Le site livré sera entièrement opérationnel avec votre contenu réel, un panneau d'administration et un référencement Google.
+  </div>
+</div>
+
+<div class="demos">
+
+  <!-- SITES VITRINES -->
+  <div class="demos-section">
+    <div class="section-label"><h2>Sites vitrines — grand public</h2></div>
+    <div class="demos-grid">
+
+      <a class="demo-card" href="demo-sautaprats-v1.html" target="_blank">
+        <div class="demo-preview-wrap">
+          <iframe class="demo-iframe" src="demo-sautaprats-v1.html" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+          <div class="demo-preview-overlay">
+            <div class="demo-preview-bg"></div>
+            <div class="preview-btn">Voir la démo →</div>
+          </div>
+        </div>
+        <div class="demo-info">
+          <div class="demo-tags"><span class="demo-tag tag-gray">V1</span><span class="demo-tag tag-green">Sport · Dynamique</span><span class="demo-tag tag-gray">Sombre</span></div>
+          <div class="demo-name">Version Sport & Énergie</div>
+          <div class="demo-desc">Fond sombre, vert électrique, typographie condensée. Ambiance compétition et performance.</div>
+          <div class="demo-link"><span class="demo-link-text">Ouvrir la démo</span><span class="demo-link-arrow">↗</span></div>
+        </div>
+      </a>
+
+      <a class="demo-card" href="demo-sautaprats-v2.html" target="_blank">
+        <div class="demo-preview-wrap">
+          <iframe class="demo-iframe" src="demo-sautaprats-v2.html" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+          <div class="demo-preview-overlay">
+            <div class="demo-preview-bg"></div>
+            <div class="preview-btn">Voir la démo →</div>
+          </div>
+        </div>
+        <div class="demo-info">
+          <div class="demo-tags"><span class="demo-tag tag-gray">V2</span><span class="demo-tag tag-blue">Familial · Lumineux</span></div>
+          <div class="demo-name">Version Familiale</div>
+          <div class="demo-desc">Blanc, bleu et jaune, arrondi et accessible. Convient à toute la famille, met en avant l'inclusivité.</div>
+          <div class="demo-link"><span class="demo-link-text">Ouvrir la démo</span><span class="demo-link-arrow">↗</span></div>
+        </div>
+      </a>
+
+      <a class="demo-card" href="demo-sautaprats-pitchunes.html" target="_blank">
+        <div class="demo-preview-wrap">
+          <iframe class="demo-iframe" src="demo-sautaprats-pitchunes.html" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+          <div class="demo-preview-overlay">
+            <div class="demo-preview-bg"></div>
+            <div class="preview-btn">Voir la démo →</div>
+          </div>
+        </div>
+        <div class="demo-info">
+          <div class="demo-tags"><span class="demo-tag tag-orange">Enfants · Fun</span><span class="demo-tag tag-purple">Les Pitchunes</span></div>
+          <div class="demo-name">Version Enfants — Les Pitchunes</div>
+          <div class="demo-desc">Orange, violet, jaune vif. Typo ronde et fun, cartes animées. Pensé pour accrocher les parents de jeunes enfants.</div>
+          <div class="demo-link"><span class="demo-link-text">Ouvrir la démo</span><span class="demo-link-arrow">↗</span></div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- CIBLE SPÉCIFIQUE -->
+  <div class="demos-section">
+    <div class="section-label"><h2>Version cible spécifique</h2></div>
+    <div class="demos-grid two-col">
+
+      <a class="demo-card" href="demo-sautaprats-ehpad.html" target="_blank">
+        <div class="demo-preview-wrap">
+          <iframe class="demo-iframe" src="demo-sautaprats-ehpad.html" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+          <div class="demo-preview-overlay">
+            <div class="demo-preview-bg"></div>
+            <div class="preview-btn">Voir la démo →</div>
+          </div>
+        </div>
+        <div class="demo-info">
+          <div class="demo-tags"><span class="demo-tag tag-green">Seniors · EHPAD</span><span class="demo-tag tag-gray">Sport santé</span></div>
+          <div class="demo-name">Version Sport Santé Seniors</div>
+          <div class="demo-desc">Fond crème, vert sauge, police lisible grande taille. Ciblé établissements, EHPAD, résidences seniors et structures spécialisées.</div>
+          <div class="demo-link"><span class="demo-link-text">Ouvrir la démo</span><span class="demo-link-arrow">↗</span></div>
+        </div>
+      </a>
+
+      <!-- ADMIN -->
+      <a class="demo-card admin-card" href="demo-sautaprats-admin.html" target="_blank">
+        <div class="demo-preview-wrap">
+          <iframe class="demo-iframe" src="demo-sautaprats-admin.html" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+          <div class="demo-preview-overlay">
+            <div class="demo-preview-bg"></div>
+            <div class="preview-btn">Voir la démo →</div>
+          </div>
+        </div>
+        <div class="demo-info">
+          <div class="demo-tags"><span class="demo-tag tag-purple">Panneau admin</span><span class="demo-tag tag-gray">Inclus dans toutes les formules</span></div>
+          <div class="demo-name">Panneau d'administration</div>
+          <div class="demo-desc">Interface de gestion incluse avec chaque site : actualités, activités, planning, messages reçus. Accessible depuis n'importe quel appareil.</div>
+          <div class="demo-link"><span class="demo-link-text">Voir l'admin</span><span class="demo-link-arrow">↗</span></div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- NOTE FINALE -->
+  <div style="background:linear-gradient(135deg,rgba(99,102,241,0.06),rgba(139,92,246,0.04));border:1.5px solid rgba(99,102,241,0.15);border-radius:16px;padding:28px 32px;display:flex;gap:20px;align-items:flex-start;">
+    <div style="font-size:1.8rem;flex-shrink:0;">💡</div>
+    <div>
+      <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:8px;">Ce qu'inclut chaque site livré</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 32px;">
+        <div style="font-size:13px;color:var(--muted);display:flex;gap:8px;">✅ Design sur mesure choisi ensemble</div>
+        <div style="font-size:13px;color:var(--muted);display:flex;gap:8px;">✅ Vos vraies photos et informations</div>
+        <div style="font-size:13px;color:var(--muted);display:flex;gap:8px;">✅ Panneau admin pour gérer le site</div>
+        <div style="font-size:13px;color:var(--muted);display:flex;gap:8px;">✅ Formulaire de contact fonctionnel</div>
+        <div style="font-size:13px;color:var(--muted);display:flex;gap:8px;">✅ Référencement Google (SEO)</div>
+        <div style="font-size:13px;color:var(--muted);display:flex;gap:8px;">✅ Hébergement à partir de 8€/an</div>
+        <div style="font-size:13px;color:var(--muted);display:flex;gap:8px;">✅ Livraison en 7 jours</div>
+        <div style="font-size:13px;color:var(--muted);display:flex;gap:8px;">✅ 100% responsive mobile</div>
+      </div>
+      <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;">
+        <div style="background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff;padding:11px 24px;border-radius:50px;font-size:13px;font-weight:700;cursor:pointer;">📞 Discuter du projet</div>
+        <div style="background:none;border:1.5px solid var(--border);color:var(--text);padding:11px 24px;border-radius:50px;font-size:13px;font-weight:500;cursor:pointer;">contact@myrkr.fr</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-logo">Myrkr</div>
+  <div class="footer-copy">© 2025 Myrkr — Propositions pour Los Sautaprats</div>
+  <div class="footer-contact">contact@myrkr.fr</div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Los Sautaprats — Les Pitchunes · Club enfants Nay 64</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fff9f0;
+    --white: #ffffff;
+    --orange: #ff6b35;
+    --orange2: #ff8c5a;
+    --yellow: #ffd23f;
+    --purple: #7c3aed;
+    --purple2: #a78bfa;
+    --pink: #ec4899;
+    --green: #10b981;
+    --blue: #3b82f6;
+    --text: #1f1635;
+    --muted: #6b7280;
+    --border: #ede9fe;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--text); font-family:'Nunito',sans-serif; overflow-x:hidden; }
+
+  /* NAV */
+  nav { position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(255,249,240,0.97); backdrop-filter:blur(8px); border-bottom:3px solid var(--yellow); padding:0 40px; height:70px; display:flex; justify-content:space-between; align-items:center; }
+  .nav-logo { display:flex; align-items:center; gap:8px; text-decoration:none; }
+  .nav-logo-circle { background:linear-gradient(135deg,var(--orange),var(--yellow)); width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px; box-shadow:0 3px 10px rgba(255,107,53,0.3); animation:wiggle 3s ease-in-out infinite; }
+  @keyframes wiggle { 0%,100%{transform:rotate(-5deg)} 50%{transform:rotate(5deg)} }
+  .nav-logo-text { font-family:'Baloo 2',sans-serif; font-size:1.3rem; font-weight:800; color:var(--text); }
+  .nav-logo-text span { color:var(--orange); }
+  .nav-links { display:flex; list-style:none; gap:4px; }
+  .nav-links a { display:block; padding:6px 14px; font-size:13px; font-weight:700; color:var(--muted); text-decoration:none; border-radius:50px; transition:all .2s; }
+  .nav-links a:hover { background:var(--yellow); color:var(--text); }
+  .nav-cta { background:var(--orange); color:#fff; padding:10px 22px; border:none; border-radius:50px; font-family:'Baloo 2',sans-serif; font-size:14px; font-weight:700; cursor:pointer; box-shadow:0 4px 12px rgba(255,107,53,0.35); transition:all .2s; }
+  .nav-cta:hover { background:var(--orange2); transform:translateY(-2px); }
+
+  /* HERO */
+  .hero { padding:110px 48px 60px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:center; position:relative; overflow:hidden; }
+  /* Bulles déco */
+  .hero::before { content:''; position:absolute; top:-60px; right:200px; width:220px; height:220px; border-radius:50%; background:rgba(255,210,63,0.15); pointer-events:none; }
+  .hero::after { content:''; position:absolute; bottom:0; left:-60px; width:180px; height:180px; border-radius:50%; background:rgba(124,58,237,0.08); pointer-events:none; }
+  .hero-sticker { display:inline-flex; align-items:center; gap:8px; background:var(--yellow); color:var(--text); padding:8px 18px; border-radius:50px; font-size:12px; font-weight:800; margin-bottom:20px; box-shadow:3px 3px 0 rgba(0,0,0,0.1); }
+  .hero-title { font-family:'Baloo 2',sans-serif; font-size:clamp(2.8rem,5.5vw,5rem); font-weight:800; line-height:1.05; margin-bottom:14px; color:var(--text); }
+  .hero-title .orange { color:var(--orange); }
+  .hero-title .purple { color:var(--purple); }
+  .hero-sub { font-size:1.05rem; color:var(--muted); line-height:1.8; margin-bottom:28px; max-width:460px; font-weight:500; }
+  .hero-btns { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:32px; }
+  .btn-orange { background:var(--orange); color:#fff; padding:14px 28px; border:none; border-radius:50px; font-family:'Baloo 2',sans-serif; font-size:15px; font-weight:700; cursor:pointer; box-shadow:0 4px 14px rgba(255,107,53,0.35); transition:all .2s; }
+  .btn-orange:hover { transform:translateY(-3px); box-shadow:0 8px 20px rgba(255,107,53,0.4); }
+  .btn-purple { background:var(--purple); color:#fff; padding:14px 28px; border:none; border-radius:50px; font-family:'Baloo 2',sans-serif; font-size:15px; font-weight:700; cursor:pointer; box-shadow:0 4px 14px rgba(124,58,237,0.25); transition:all .2s; }
+  .btn-purple:hover { transform:translateY(-3px); }
+  .hero-fun-facts { display:flex; gap:12px; flex-wrap:wrap; }
+  .fun-fact { background:var(--white); border:2px solid var(--border); border-radius:14px; padding:10px 16px; font-size:13px; font-weight:700; display:flex; align-items:center; gap:6px; box-shadow:2px 3px 0 var(--border); }
+
+  .hero-visual { position:relative; display:flex; justify-content:center; align-items:center; }
+  .hero-big-img { width:100%; max-width:420px; height:460px; border-radius:32px; background:url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=700&q=85') center/cover; box-shadow:8px 8px 0 var(--yellow), 16px 16px 0 rgba(255,210,63,0.3); border:3px solid var(--yellow); }
+  .hero-float { position:absolute; background:var(--white); border:2px solid var(--border); border-radius:16px; padding:10px 16px; font-size:12px; font-weight:800; box-shadow:3px 3px 0 rgba(0,0,0,0.08); display:flex; align-items:center; gap:6px; }
+  .hero-float.top { top:20px; left:-10px; background:var(--orange); color:#fff; border-color:var(--orange); animation:float 3s ease-in-out infinite; }
+  .hero-float.bottom { bottom:30px; right:-10px; background:var(--purple); color:#fff; border-color:var(--purple); animation:float 3s ease-in-out infinite .5s; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+  /* ACTIVITÉS */
+  .activites { padding:80px 48px; }
+  .section-header { text-align:center; margin-bottom:48px; }
+  .s-pill { display:inline-block; background:var(--yellow); color:var(--text); font-size:12px; font-weight:800; padding:5px 16px; border-radius:50px; margin-bottom:12px; letter-spacing:1px; text-transform:uppercase; }
+  .s-title { font-family:'Baloo 2',sans-serif; font-size:clamp(2rem,4vw,3rem); font-weight:800; color:var(--text); line-height:1.1; }
+  .s-title span { color:var(--orange); }
+  .acts-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+  .act-card { background:var(--white); border:2px solid var(--border); border-radius:24px; padding:28px 20px; text-align:center; cursor:pointer; transition:all .3s; box-shadow:3px 4px 0 var(--border); }
+  .act-card:hover { transform:translateY(-6px) rotate(-1deg); box-shadow:6px 8px 0 var(--border); }
+  .act-card.orange-card:hover { border-color:var(--orange); box-shadow:6px 8px 0 rgba(255,107,53,0.2); }
+  .act-card.purple-card:hover { border-color:var(--purple); box-shadow:6px 8px 0 rgba(124,58,237,0.15); }
+  .act-card.green-card:hover { border-color:var(--green); box-shadow:6px 8px 0 rgba(16,185,129,0.15); }
+  .act-card.blue-card:hover { border-color:var(--blue); box-shadow:6px 8px 0 rgba(59,130,246,0.15); }
+  .act-emoji { font-size:2.6rem; margin-bottom:12px; display:block; }
+  .act-name { font-family:'Baloo 2',sans-serif; font-size:1.1rem; font-weight:700; color:var(--text); margin-bottom:4px; }
+  .act-age { font-size:11px; font-weight:700; padding:3px 10px; border-radius:50px; margin-bottom:8px; display:inline-block; }
+  .act-age.orange { background:rgba(255,107,53,0.12); color:var(--orange); }
+  .act-age.purple { background:rgba(124,58,237,0.1); color:var(--purple); }
+  .act-age.green { background:rgba(16,185,129,0.1); color:var(--green); }
+  .act-age.blue { background:rgba(59,130,246,0.1); color:var(--blue); }
+  .act-desc { font-size:12px; color:var(--muted); line-height:1.5; font-weight:500; }
+
+  /* STAGES */
+  .stages { padding:80px 48px; background:linear-gradient(135deg,#7c3aed,#a855f7,#ec4899); position:relative; overflow:hidden; }
+  .stages::before { content:'⭐'; position:absolute; top:20px; left:5%; font-size:3rem; opacity:0.2; }
+  .stages::after { content:'🎪'; position:absolute; bottom:20px; right:5%; font-size:4rem; opacity:0.15; }
+  .stages-inner { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; position:relative; z-index:1; }
+  .stages h2 { font-family:'Baloo 2',sans-serif; font-size:clamp(2rem,4vw,3.5rem); font-weight:800; color:#fff; margin-bottom:16px; line-height:1.05; }
+  .stages h2 em { font-style:normal; color:var(--yellow); }
+  .stages-desc { font-size:14px; color:rgba(255,255,255,0.8); line-height:1.9; margin-bottom:28px; font-weight:500; }
+  .stages-list { list-style:none; display:flex; flex-direction:column; gap:12px; }
+  .stages-item { display:flex; gap:12px; align-items:center; background:rgba(255,255,255,0.12); border-radius:12px; padding:12px 16px; color:#fff; font-size:14px; font-weight:600; }
+  .btn-white { background:#fff; color:var(--purple); padding:14px 32px; border:none; border-radius:50px; font-family:'Baloo 2',sans-serif; font-size:15px; font-weight:800; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,0.15); transition:all .2s; margin-top:24px; display:inline-block; }
+  .btn-white:hover { transform:translateY(-3px); box-shadow:0 8px 24px rgba(0,0,0,0.2); }
+  .stages-img { width:100%; height:380px; border-radius:28px; background:url('https://images.unsplash.com/photo-1526676037777-05a232554f77?w=700&q=80') center/cover; border:4px solid rgba(255,255,255,0.3); box-shadow:0 12px 40px rgba(0,0,0,0.2); }
+
+  /* INFOS */
+  .infos { padding:80px 48px; }
+  .infos-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:40px; }
+  .info-card { background:var(--white); border:2px solid var(--border); border-radius:24px; padding:32px 24px; text-align:center; box-shadow:3px 4px 0 var(--border); transition:transform .2s; }
+  .info-card:hover { transform:translateY(-4px); }
+  .info-icon { font-size:2.8rem; margin-bottom:14px; display:block; }
+  .info-title { font-family:'Baloo 2',sans-serif; font-size:1.1rem; font-weight:700; color:var(--text); margin-bottom:8px; }
+  .info-text { font-size:13px; color:var(--muted); line-height:1.7; font-weight:500; }
+  .info-highlight { display:inline-block; background:var(--yellow); color:var(--text); font-weight:800; font-size:1.4rem; padding:4px 16px; border-radius:8px; margin:6px 0; }
+
+  footer { background:var(--text); padding:40px 48px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+  .footer-logo { font-family:'Baloo 2',sans-serif; font-size:1.2rem; font-weight:800; color:#fff; }
+  .footer-logo span { color:var(--yellow); }
+  .footer-links { display:flex; gap:20px; }
+  .footer-links a { font-size:12px; color:rgba(255,255,255,0.4); text-decoration:none; font-weight:600; transition:color .2s; }
+  .footer-links a:hover { color:var(--yellow); }
+  .footer-copy { font-size:11px; color:rgba(255,255,255,0.25); }
+  .footer-myrkr { font-size:11px; color:rgba(255,255,255,0.25); text-decoration:none; }
+  .footer-myrkr span { color:var(--yellow); }
+
+  @media(max-width:900px){
+    nav { padding:0 20px; } .nav-links { display:none; }
+    .hero { grid-template-columns:1fr; padding:100px 24px 60px; }
+    .hero-big-img { max-width:100%; height:280px; }
+    .acts-grid { grid-template-columns:1fr 1fr; }
+    .stages-inner { grid-template-columns:1fr; padding:0 24px; }
+    .stages { padding:60px 0; }
+    .infos { padding:60px 24px; }
+    .infos-grid { grid-template-columns:1fr; }
+    footer { padding:28px 24px; flex-direction:column; align-items:flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-circle">🦗</div>
+    <span class="nav-logo-text">Los <span>Sautaprats</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#activites">Activités</a></li>
+    <li><a href="#stages">Stages</a></li>
+    <li><a href="#infos">Infos pratiques</a></li>
+  </ul>
+  <button class="nav-cta">🎉 S'inscrire !</button>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="hero-sticker">🦗 Club sport & acrobaties · Nay-Coarraze 64</div>
+    <h1 class="hero-title">On saute,<br>on <span class="orange">rit,</span><br>on <span class="purple">s'éclate !</span></h1>
+    <p class="hero-sub">Trampoline, tumbling, cheerleading et plein d'autres activités pour les enfants dès 3 ans. On accueille tout le monde, avec ou sans handicap !</p>
+    <div class="hero-btns">
+      <button class="btn-orange" onclick="document.getElementById('activites').scrollIntoView({behavior:'smooth'})">🤸 Voir les activités</button>
+      <button class="btn-purple" onclick="document.getElementById('infos').scrollIntoView({behavior:'smooth'})">📞 Nous contacter</button>
+    </div>
+    <div class="hero-fun-facts">
+      <div class="fun-fact">👶 Dès 3 ans</div>
+      <div class="fun-fact">🏅 Label HandiSport</div>
+      <div class="fun-fact">🎪 Stages vacances</div>
+      <div class="fun-fact">💛 Ouvert à tous</div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-big-img"></div>
+    <div class="hero-float top">🤸 On s'envole !</div>
+    <div class="hero-float bottom">⭐ Label 3 étoiles</div>
+  </div>
+</section>
+
+<section class="activites" id="activites">
+  <div class="section-header">
+    <span class="s-pill">Ce qu'on propose</span>
+    <h2 class="s-title">Des activités pour <span>tous les enfants</span> !</h2>
+  </div>
+  <div class="acts-grid">
+    <div class="act-card orange-card"><span class="act-emoji">🤸</span><div class="act-name">Trampoline</div><span class="act-age orange">Dès 4 ans</span><p class="act-desc">On s'envole haut ! Débutant jusqu'à compétition.</p></div>
+    <div class="act-card purple-card"><span class="act-emoji">🏃</span><div class="act-name">Tumbling</div><span class="act-age purple">Dès 6 ans</span><p class="act-desc">Acrobaties au sol, sauts et roulades. Trop fun !</p></div>
+    <div class="act-card blue-card"><span class="act-emoji">📣</span><div class="act-name">Cheerleading</div><span class="act-age blue">Dès 8 ans</span><p class="act-desc">Pompon girls et boys, acros en équipe !</p></div>
+    <div class="act-card green-card"><span class="act-emoji">🌱</span><div class="act-name">Éveil gymnique</div><span class="act-age green">Dès 3 ans</span><p class="act-desc">Les tout-petits découvrent le mouvement et s'amusent.</p></div>
+    <div class="act-card orange-card"><span class="act-emoji">🎯</span><div class="act-name">Sarbacane</div><span class="act-age orange">Tous âges</span><p class="act-desc">Sport de précision adapté, accessible à tous.</p></div>
+    <div class="act-card purple-card"><span class="act-emoji">🏅</span><div class="act-name">HandiTrampGym</div><span class="act-age purple">Tous âges</span><p class="act-desc">Trampoline adapté, pour les enfants en situation de handicap.</p></div>
+    <div class="act-card blue-card"><span class="act-emoji">🎂</span><div class="act-name">Anniversaires</div><span class="act-age blue">Sur réservation</span><p class="act-desc">On fête les anniversaires dans notre salle !</p></div>
+    <div class="act-card green-card"><span class="act-emoji">🎒</span><div class="act-name">Sorties scolaires</div><span class="act-age green">Écoles & ALSH</span><p class="act-desc">On accueille les classes et centres de loisirs.</p></div>
+  </div>
+</section>
+
+<section class="stages" id="stages">
+  <div class="stages-inner">
+    <div>
+      <h2>Stages des<br><em>vacances !</em> 🎪</h2>
+      <p class="stages-desc">Pendant chaque vacances scolaires, on organise des mini stages de sport acrobatique. Salle climatisée, garderie possible !</p>
+      <ul class="stages-list">
+        <li class="stages-item"><span>🤸</span> Trampoline, tumbling, acrobaties</li>
+        <li class="stages-item"><span>👶</span> À partir de 3 ans</li>
+        <li class="stages-item"><span>♿</span> Ouvert aux enfants en situation de handicap</li>
+        <li class="stages-item"><span>🏠</span> Garderie possible</li>
+        <li class="stages-item"><span>❄️</span> Salle climatisée</li>
+      </ul>
+      <button class="btn-white" onclick="document.getElementById('infos').scrollIntoView({behavior:'smooth'})">📄 Télécharger le programme</button>
+    </div>
+    <div class="stages-img"></div>
+  </div>
+</section>
+
+<section class="infos" id="infos">
+  <div class="section-header">
+    <span class="s-pill">Infos pratiques</span>
+    <h2 class="s-title">Comment nous <span>rejoindre</span> ?</h2>
+  </div>
+  <div class="infos-grid">
+    <div class="info-card">
+      <span class="info-icon">📍</span>
+      <div class="info-title">On est ici !</div>
+      <p class="info-text">Allée Jean Barthet<br>64800 Nay-Coarraze<br>Près de la gare</p>
+    </div>
+    <div class="info-card">
+      <span class="info-icon">📞</span>
+      <div class="info-title">Appelez-nous !</div>
+      <div class="info-highlight">07 88 58 90 97</div>
+      <p class="info-text">Ou envoyez-nous un message, on répond vite !</p>
+    </div>
+    <div class="info-card">
+      <span class="info-icon">💰</span>
+      <div class="info-title">Combien ça coûte ?</div>
+      <div class="info-highlight">Dès 120€/an</div>
+      <p class="info-text">Licence annuelle tout compris. 1er cours d'essai gratuit !</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Los <span>Sautaprats</span> 🦗</div>
+  <div class="footer-links"><a href="#">Activités</a><a href="#">Stages</a><a href="#">Contact</a></div>
+  <div class="footer-copy">© 2025 Los Sautaprats · Nay 64</div>
+  <a class="footer-myrkr" href="#">Site par <span>Myrkr</span></a>
+</footer>
+
+</body>
+</html>

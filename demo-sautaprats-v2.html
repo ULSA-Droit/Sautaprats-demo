@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Los Sautaprats — Club sportif Nay-Coarraze 64</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Nunito+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #ffffff;
+    --bg: #f6f8ff;
+    --blue: #2563eb;
+    --blue-light: #dbeafe;
+    --blue-dark: #1d4ed8;
+    --yellow: #fbbf24;
+    --yellow-light: #fef9c3;
+    --green: #16a34a;
+    --green-light: #dcfce7;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--white); color:var(--text); font-family:'Nunito Sans',sans-serif; font-weight:400; overflow-x:hidden; }
+
+  nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; justify-content:space-between; align-items:center; padding:0 48px; height:70px; background:rgba(255,255,255,0.97); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); box-shadow:0 1px 12px rgba(37,99,235,0.06); }
+  .nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+  .nav-bug { width:38px; height:38px; background:var(--yellow); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:18px; box-shadow:0 2px 8px rgba(251,191,36,0.4); }
+  .nav-brand { font-family:'Nunito',sans-serif; font-weight:800; font-size:1.2rem; color:var(--text); }
+  .nav-brand span { color:var(--blue); }
+  .nav-links { display:flex; list-style:none; }
+  .nav-links a { display:block; padding:0 14px; font-size:13px; font-weight:600; color:var(--muted); text-decoration:none; line-height:70px; transition:color .2s; }
+  .nav-links a:hover { color:var(--blue); }
+  .nav-cta { background:var(--blue); color:#fff; padding:9px 22px; border:none; border-radius:50px; font-family:'Nunito',sans-serif; font-size:13px; font-weight:700; cursor:pointer; box-shadow:0 4px 12px rgba(37,99,235,0.3); transition:background .2s; }
+  .nav-cta:hover { background:var(--blue-dark); }
+
+  /* HERO */
+  .hero { padding:120px 48px 80px; display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; background:var(--bg); position:relative; overflow:hidden; }
+  .hero::before { content:''; position:absolute; top:-100px; right:-100px; width:500px; height:500px; border-radius:50%; background:radial-gradient(circle, rgba(37,99,235,0.06) 0%, transparent 70%); pointer-events:none; }
+  .hero-tag { display:inline-flex; align-items:center; gap:6px; background:var(--blue-light); color:var(--blue); padding:6px 14px; border-radius:50px; font-size:11px; font-weight:700; margin-bottom:20px; }
+  .hero-tag::before { content:''; width:6px; height:6px; border-radius:50%; background:#22c55e; }
+  .hero-title { font-family:'Nunito',sans-serif; font-size:clamp(2.8rem,5vw,4.5rem); font-weight:900; color:var(--text); line-height:1.05; margin-bottom:16px; }
+  .hero-title em { font-style:normal; color:var(--blue); }
+  .hero-sub { font-size:1rem; color:var(--muted); line-height:1.8; margin-bottom:32px; max-width:460px; }
+  .hero-btns { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:40px; }
+  .btn-blue { background:var(--blue); color:#fff; padding:13px 28px; border:none; border-radius:50px; font-family:'Nunito',sans-serif; font-size:14px; font-weight:700; cursor:pointer; box-shadow:0 4px 14px rgba(37,99,235,0.3); transition:all .2s; }
+  .btn-blue:hover { background:var(--blue-dark); transform:translateY(-1px); }
+  .btn-yellow { background:var(--yellow); color:var(--text); padding:13px 28px; border:none; border-radius:50px; font-family:'Nunito',sans-serif; font-size:14px; font-weight:700; cursor:pointer; transition:all .2s; }
+  .btn-yellow:hover { background:#f59e0b; transform:translateY(-1px); }
+  .hero-badges { display:flex; gap:10px; flex-wrap:wrap; }
+  .hero-badge { display:flex; align-items:center; gap:6px; background:var(--white); border:1px solid var(--border); border-radius:50px; padding:6px 14px; font-size:12px; font-weight:600; color:var(--text); box-shadow:0 1px 4px rgba(0,0,0,0.04); }
+  .hero-imgs { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:8px; border-radius:24px; overflow:hidden; height:460px; }
+  .hero-img { background-size:cover; background-position:center; }
+  .hero-img:nth-child(1) { grid-row:1/3; background-image:url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80'); }
+  .hero-img:nth-child(2) { background-image:url('https://images.unsplash.com/photo-1576086213369-97a306d36557?w=400&q=80'); }
+  .hero-img:nth-child(3) { background-image:url('https://images.unsplash.com/photo-1526676037777-05a232554f77?w=400&q=80'); }
+
+  /* STATS */
+  .stats { background:var(--blue); padding:40px 48px; display:grid; grid-template-columns:repeat(4,1fr); }
+  .stat { text-align:center; border-right:1px solid rgba(255,255,255,0.15); padding:0 20px; }
+  .stat:last-child { border-right:none; }
+  .stat-num { font-family:'Nunito',sans-serif; font-size:2.4rem; font-weight:900; color:#fff; line-height:1; }
+  .stat-label { font-size:11px; color:rgba(255,255,255,0.65); margin-top:4px; font-weight:500; }
+
+  /* ACTIVITÉS */
+  .activites { padding:100px 48px; }
+  .s-eyebrow { display:inline-block; background:var(--blue-light); color:var(--blue); font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:4px 14px; border-radius:50px; margin-bottom:14px; }
+  .s-title { font-family:'Nunito',sans-serif; font-size:clamp(2rem,4vw,3rem); font-weight:900; color:var(--text); line-height:1.1; margin-bottom:48px; }
+  .s-title em { font-style:normal; color:var(--blue); }
+  .acts-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .act-card { background:var(--white); border:1px solid var(--border); border-radius:16px; padding:28px 20px; transition:all .3s; cursor:pointer; }
+  .act-card:hover { border-color:var(--blue); box-shadow:0 8px 24px rgba(37,99,235,0.12); transform:translateY(-3px); }
+  .act-card.yellow:hover { border-color:var(--yellow); box-shadow:0 8px 24px rgba(251,191,36,0.2); }
+  .act-card.green:hover { border-color:var(--green); box-shadow:0 8px 24px rgba(22,163,74,0.12); }
+  .act-icon-wrap { width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:1.6rem; margin-bottom:16px; }
+  .act-icon-wrap.blue { background:var(--blue-light); }
+  .act-icon-wrap.yellow { background:var(--yellow-light); }
+  .act-icon-wrap.green { background:var(--green-light); }
+  .act-name { font-family:'Nunito',sans-serif; font-size:1rem; font-weight:800; color:var(--text); margin-bottom:6px; }
+  .act-desc { font-size:12px; color:var(--muted); line-height:1.6; }
+  .act-badge { display:inline-block; background:var(--yellow-light); color:#92400e; font-size:9px; font-weight:700; padding:2px 8px; border-radius:50px; margin-top:8px; }
+
+  /* HANDI */
+  .handi { padding:80px 48px; background:var(--blue); display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+  .handi h2 { font-family:'Nunito',sans-serif; font-size:clamp(2rem,4vw,3rem); font-weight:900; color:#fff; margin-bottom:16px; }
+  .handi h2 em { font-style:normal; color:var(--yellow); }
+  .handi-desc { font-size:14px; color:rgba(255,255,255,0.7); line-height:1.9; margin-bottom:28px; }
+  .handi-items { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .handi-item { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:16px; }
+  .handi-item-icon { font-size:1.4rem; margin-bottom:6px; }
+  .handi-item-name { font-size:12px; font-weight:700; color:#fff; margin-bottom:3px; }
+  .handi-item-desc { font-size:11px; color:rgba(255,255,255,0.5); line-height:1.5; }
+  .handi-img { height:420px; background:url('https://images.unsplash.com/photo-1576086213369-97a306d36557?w=700&q=80') center/cover; border-radius:20px; }
+
+  /* TARIFS */
+  .tarifs { padding:100px 48px; background:var(--bg); }
+  .tarifs-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:48px; }
+  .tarif { background:var(--white); border:1.5px solid var(--border); border-radius:20px; padding:36px 28px; transition:all .3s; position:relative; }
+  .tarif:hover { border-color:var(--blue); box-shadow:0 8px 32px rgba(37,99,235,0.1); }
+  .tarif.featured { border-color:var(--blue); box-shadow:0 8px 32px rgba(37,99,235,0.15); }
+  .tarif-badge { position:absolute; top:-12px; left:24px; background:var(--yellow); color:var(--text); font-size:10px; font-weight:800; padding:4px 14px; border-radius:50px; }
+  .tarif-name { font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--blue); margin-bottom:14px; }
+  .tarif-price { font-family:'Nunito',sans-serif; font-size:3rem; font-weight:900; color:var(--text); line-height:1; margin-bottom:6px; }
+  .tarif-price sup { font-size:1.2rem; }
+  .tarif-sub { font-size:12px; color:var(--muted); margin-bottom:24px; }
+  .tarif-features { list-style:none; display:flex; flex-direction:column; gap:10px; margin-bottom:28px; }
+  .tarif-features li { font-size:13px; color:var(--muted); display:flex; gap:8px; align-items:flex-start; }
+  .tarif-features li::before { content:'✓'; color:var(--green); font-weight:800; flex-shrink:0; }
+  .btn-tarif { width:100%; background:var(--blue); color:#fff; border:none; border-radius:50px; padding:13px; font-family:'Nunito',sans-serif; font-size:13px; font-weight:700; cursor:pointer; transition:background .2s; }
+  .btn-tarif:hover { background:var(--blue-dark); }
+
+  /* CONTACT */
+  .contact { padding:80px 48px; }
+  .contact-inner { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
+  .contact h2 { font-family:'Nunito',sans-serif; font-size:clamp(2rem,4vw,3rem); font-weight:900; color:var(--text); margin-bottom:8px; }
+  .contact h2 em { font-style:normal; color:var(--blue); }
+  .contact-text { font-size:14px; color:var(--muted); line-height:1.9; margin:14px 0 28px; }
+  .contact-info { display:flex; flex-direction:column; gap:14px; }
+  .contact-item { display:flex; gap:12px; align-items:center; font-size:14px; color:var(--text); background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+  .contact-form { background:var(--bg); border:1px solid var(--border); border-radius:20px; padding:36px; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .form-group { display:flex; flex-direction:column; gap:5px; margin-bottom:14px; }
+  .form-group label { font-size:11px; font-weight:700; color:var(--muted); letter-spacing:0.5px; }
+  .form-group input, .form-group select, .form-group textarea { background:var(--white); border:1.5px solid var(--border); color:var(--text); padding:11px 14px; border-radius:10px; font-family:'Nunito Sans',sans-serif; font-size:13px; outline:none; transition:border-color .2s; }
+  .form-group input:focus, .form-group textarea:focus { border-color:var(--blue); }
+  .form-group textarea { min-height:80px; resize:vertical; }
+  .btn-submit { width:100%; background:var(--blue); color:#fff; border:none; border-radius:50px; padding:14px; font-family:'Nunito',sans-serif; font-size:14px; font-weight:700; cursor:pointer; box-shadow:0 4px 14px rgba(37,99,235,0.3); transition:background .2s; }
+  .btn-submit:hover { background:var(--blue-dark); }
+
+  footer { background:var(--text); padding:40px 48px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+  .footer-logo { font-family:'Nunito',sans-serif; font-weight:800; font-size:1.1rem; color:#fff; }
+  .footer-logo span { color:var(--yellow); }
+  .footer-links { display:flex; gap:20px; }
+  .footer-links a { font-size:12px; color:rgba(255,255,255,0.4); text-decoration:none; transition:color .2s; }
+  .footer-links a:hover { color:var(--yellow); }
+  .footer-copy { font-size:11px; color:rgba(255,255,255,0.25); }
+  .footer-myrkr { font-size:11px; color:rgba(255,255,255,0.25); text-decoration:none; transition:color .2s; }
+  .footer-myrkr span { color:var(--yellow); }
+
+  @media(max-width:900px){
+    nav { padding:0 20px; } .nav-links { display:none; }
+    .hero { grid-template-columns:1fr; padding:100px 24px 60px; }
+    .hero-imgs { height:280px; }
+    .stats { grid-template-columns:1fr 1fr; gap:20px; padding:32px 24px; }
+    .stat { border-right:none; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:16px; }
+    .activites, .tarifs, .contact { padding:60px 24px; }
+    .acts-grid { grid-template-columns:1fr 1fr; }
+    .handi { grid-template-columns:1fr; padding:60px 24px; gap:40px; }
+    .tarifs-grid { grid-template-columns:1fr; }
+    .contact-inner { grid-template-columns:1fr; gap:40px; }
+    footer { padding:28px 24px; flex-direction:column; align-items:flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-bug">🦗</div>
+    <span class="nav-brand">Los <span>Sautaprats</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#activites">Activités</a></li>
+    <li><a href="#handi">Handisport</a></li>
+    <li><a href="#tarifs">Tarifs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta">S'inscrire</button>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="hero-tag">Club sportif labellisé · Nay-Coarraze · 64800</div>
+    <h1 class="hero-title">Du sport,<br>du fun,<br><em>pour tous !</em></h1>
+    <p class="hero-sub">Trampoline, cheerleading, gym douce, handisport… Los Sautaprats accueille tout le monde dès 3 ans, valides ou en situation de handicap.</p>
+    <div class="hero-btns">
+      <button class="btn-blue" onclick="document.getElementById('activites').scrollIntoView({behavior:'smooth'})">Voir les activités</button>
+      <button class="btn-yellow" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Nous rejoindre 🎉</button>
+    </div>
+    <div class="hero-badges">
+      <div class="hero-badge">🏅 Label HandiSport 3⭐</div>
+      <div class="hero-badge">👶 Dès 3 ans</div>
+      <div class="hero-badge">🌟 15+ activités</div>
+    </div>
+  </div>
+  <div class="hero-imgs">
+    <div class="hero-img"></div>
+    <div class="hero-img"></div>
+    <div class="hero-img"></div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Activités proposées</div></div>
+  <div class="stat"><div class="stat-num">3 ans</div><div class="stat-label">Dès cet âge</div></div>
+  <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Inclusif & adapté</div></div>
+  <div class="stat"><div class="stat-num">64800</div><div class="stat-label">Nay-Coarraze</div></div>
+</div>
+
+<section class="activites" id="activites">
+  <span class="s-eyebrow">Ce qu'on propose</span>
+  <h2 class="s-title">Nos <em>activités</em></h2>
+  <div class="acts-grid">
+    <div class="act-card"><div class="act-icon-wrap blue">🤸</div><div class="act-name">Trampoline</div><div class="act-desc">Débutant à compétition. Dès 4 ans.</div></div>
+    <div class="act-card yellow"><div class="act-icon-wrap yellow">🏃</div><div class="act-name">Tumbling</div><div class="act-desc">Acrobaties au sol. Débutant & initié.</div><span class="act-badge">⭐ Populaire</span></div>
+    <div class="act-card"><div class="act-icon-wrap blue">📣</div><div class="act-name">Cheerleading</div><div class="act-desc">Acrobaties en équipe, chorégraphies.</div></div>
+    <div class="act-card yellow"><div class="act-icon-wrap yellow">👶</div><div class="act-name">Petite enfance</div><div class="act-desc">Chinòt et éveil gymnique dès 3 ans.</div></div>
+    <div class="act-card green"><div class="act-icon-wrap green">💪</div><div class="act-name">Gym & Fitness</div><div class="act-desc">Gym douce, circuit training adultes.</div></div>
+    <div class="act-card green"><div class="act-icon-wrap green">❤️</div><div class="act-name">Sport santé</div><div class="act-desc">Sport santé, PEPS, gym d'entretien.</div></div>
+    <div class="act-card"><div class="act-icon-wrap blue">🎯</div><div class="act-name">Sarbacane</div><div class="act-desc">Sport de précision accessible à tous.</div></div>
+    <div class="act-card"><div class="act-icon-wrap yellow">⚽</div><div class="act-name">Boccia</div><div class="act-desc">Sport de précision handisport.</div></div>
+  </div>
+</section>
+
+<section class="handi" id="handi">
+  <div>
+    <h2>Handisport<br>& sport <em>adapté</em></h2>
+    <p class="handi-desc">Club labellisé HandiSport 3 étoiles. Nous accueillons les personnes en situation de handicap dans toutes nos activités avec des programmes spécifiques et un encadrement adapté.</p>
+    <div class="handi-items">
+      <div class="handi-item"><div class="handi-item-icon">🏅</div><div class="handi-item-name">HandiTrampGym</div><div class="handi-item-desc">Trampoline adapté</div></div>
+      <div class="handi-item"><div class="handi-item-icon">🎯</div><div class="handi-item-name">Boccia & Sarbacane</div><div class="handi-item-desc">Sports adaptés</div></div>
+      <div class="handi-item"><div class="handi-item-icon">🏥</div><div class="handi-item-name">EHPAD & structures</div><div class="handi-item-desc">Interventions externes</div></div>
+      <div class="handi-item"><div class="handi-item-icon">❤️</div><div class="handi-item-name">HandiSport Santé</div><div class="handi-item-desc">Programme sur mesure</div></div>
+    </div>
+  </div>
+  <div class="handi-img"></div>
+</section>
+
+<section class="tarifs" id="tarifs">
+  <span class="s-eyebrow">Rejoindre le club</span>
+  <h2 class="s-title">Tarifs &<br><em>inscriptions</em></h2>
+  <div class="tarifs-grid">
+    <div class="tarif">
+      <div class="tarif-name">Enfant</div>
+      <div class="tarif-price"><sup>€</sup>120</div>
+      <div class="tarif-sub">Licence annuelle · dès 3 ans</div>
+      <ul class="tarif-features">
+        <li>Toutes activités enfant</li>
+        <li>Licence UFOLEP incluse</li>
+        <li>Stages vacances</li>
+        <li>Matériel fourni</li>
+      </ul>
+      <button class="btn-tarif">S'inscrire</button>
+    </div>
+    <div class="tarif featured">
+      <div class="tarif-badge">⭐ Populaire</div>
+      <div class="tarif-name">Adulte</div>
+      <div class="tarif-price"><sup>€</sup>180</div>
+      <div class="tarif-sub">Licence annuelle</div>
+      <ul class="tarif-features">
+        <li>Toutes activités adultes</li>
+        <li>Gym, circuit training, sport santé</li>
+        <li>Licence UFOLEP incluse</li>
+        <li>Salle climatisée</li>
+      </ul>
+      <button class="btn-tarif">S'inscrire</button>
+    </div>
+    <div class="tarif">
+      <div class="tarif-name">Handisport</div>
+      <div class="tarif-price" style="font-size:2rem">Tarif<br>adapté</div>
+      <div class="tarif-sub">Contactez-nous</div>
+      <ul class="tarif-features">
+        <li>Activités adaptées</li>
+        <li>Accompagnement perso</li>
+        <li>Label HandiSport 3⭐</li>
+        <li>Matériel spécialisé</li>
+      </ul>
+      <button class="btn-tarif">Nous contacter</button>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div>
+      <h2>Venez nous<br><em>rejoindre !</em></h2>
+      <p class="contact-text">Premier cours d'essai gratuit pour toutes les activités. Venez nous rencontrer, on vous accueille avec plaisir !</p>
+      <div class="contact-info">
+        <div class="contact-item">📍 Allée Jean Barthet, 64800 Nay</div>
+        <div class="contact-item">📞 07 88 58 90 97</div>
+        <div class="contact-item">🌐 www.sautaprats.fr</div>
+        <div class="contact-item">📅 Voir les horaires & planning</div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group"><label>Prénom</label><input type="text" placeholder="Prénom"></div>
+        <div class="form-group"><label>Nom</label><input type="text" placeholder="Nom"></div>
+      </div>
+      <div class="form-group"><label>Email</label><input type="email" placeholder="email@exemple.fr"></div>
+      <div class="form-group"><label>Activité souhaitée</label>
+        <select><option>Trampoline</option><option>Tumbling</option><option>Cheerleading</option><option>Petite enfance</option><option>Gym / Fitness</option><option>Handisport</option><option>Autre / Je ne sais pas encore</option></select>
+      </div>
+      <div class="form-group"><label>Message</label><textarea placeholder="Votre question ou message…"></textarea></div>
+      <button class="btn-submit">Envoyer mon message 🚀</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Los <span>Sautaprats</span> 🦗</div>
+  <div class="footer-links">
+    <a href="#">Activités</a><a href="#">Handisport</a><a href="#">Tarifs</a><a href="#">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 Los Sautaprats · Nay-Coarraze 64</div>
+  <a class="footer-myrkr" href="#">Site par <span>Myrkr</span></a>
+</footer>
+
+</body>
+</html>

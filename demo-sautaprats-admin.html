@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Los Sautaprats</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Nunito+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --blue:#2563eb; --blue-light:#dbeafe; --green:#16a34a; --green-light:#dcfce7; --yellow:#fbbf24; --red:#ef4444; --red-light:#fee2e2; --bg:#f6f8ff; --white:#fff; --text:#1e293b; --muted:#64748b; --border:#e2e8f0; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:'Nunito Sans',sans-serif; font-weight:400; min-height:100vh; }
+
+  /* SIDEBAR */
+  .layout { display:grid; grid-template-columns:240px 1fr; min-height:100vh; }
+  .sidebar { background:var(--text); padding:0; display:flex; flex-direction:column; }
+  .sidebar-logo { padding:24px 20px; border-bottom:1px solid rgba(255,255,255,0.08); display:flex; align-items:center; gap:10px; }
+  .sidebar-bug { width:32px; height:32px; background:var(--yellow); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; }
+  .sidebar-name { font-family:'Nunito',sans-serif; font-weight:800; font-size:1rem; color:#fff; }
+  .sidebar-name span { color:var(--yellow); }
+  .sidebar-nav { padding:16px 12px; flex:1; }
+  .nav-section { font-size:9px; letter-spacing:3px; text-transform:uppercase; color:rgba(255,255,255,0.25); padding:0 8px; margin:16px 0 8px; }
+  .nav-item { display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:8px; cursor:pointer; transition:background .2s; margin-bottom:2px; }
+  .nav-item:hover { background:rgba(255,255,255,0.06); }
+  .nav-item.active { background:rgba(37,99,235,0.3); }
+  .nav-item-icon { font-size:16px; width:20px; }
+  .nav-item-label { font-size:13px; font-weight:600; color:rgba(255,255,255,0.7); }
+  .nav-item.active .nav-item-label { color:#fff; }
+  .nav-item-badge { margin-left:auto; background:var(--yellow); color:var(--text); font-size:9px; font-weight:800; padding:2px 7px; border-radius:50px; }
+  .sidebar-footer { padding:16px; border-top:1px solid rgba(255,255,255,0.08); }
+  .sidebar-user { display:flex; align-items:center; gap:10px; }
+  .sidebar-avatar { width:32px; height:32px; background:var(--blue); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#fff; }
+  .sidebar-user-name { font-size:12px; font-weight:700; color:rgba(255,255,255,0.8); }
+  .sidebar-user-role { font-size:10px; color:rgba(255,255,255,0.35); }
+
+  /* MAIN */
+  .main { display:flex; flex-direction:column; }
+  .topbar { background:var(--white); border-bottom:1px solid var(--border); padding:0 28px; height:60px; display:flex; justify-content:space-between; align-items:center; }
+  .topbar-title { font-family:'Nunito',sans-serif; font-weight:800; font-size:1.1rem; }
+  .topbar-right { display:flex; gap:10px; align-items:center; }
+  .btn-add { background:var(--blue); color:#fff; border:none; border-radius:8px; padding:8px 16px; font-size:12px; font-weight:700; cursor:pointer; font-family:'Nunito',sans-serif; display:flex; align-items:center; gap:6px; }
+  .btn-preview { background:none; border:1px solid var(--border); color:var(--text); border-radius:8px; padding:8px 16px; font-size:12px; font-weight:600; cursor:pointer; font-family:'Nunito Sans',sans-serif; }
+
+  .content { padding:24px 28px; flex:1; }
+
+  /* STATS CARDS */
+  .stats-row { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:24px; }
+  .stat-card { background:var(--white); border:1px solid var(--border); border-radius:12px; padding:18px; }
+  .stat-card-label { font-size:11px; font-weight:600; color:var(--muted); margin-bottom:8px; text-transform:uppercase; letter-spacing:0.5px; }
+  .stat-card-num { font-family:'Nunito',sans-serif; font-size:1.8rem; font-weight:900; color:var(--text); line-height:1; }
+  .stat-card-sub { font-size:11px; color:var(--muted); margin-top:4px; }
+  .stat-card-badge { display:inline-flex; align-items:center; gap:3px; font-size:11px; font-weight:600; margin-top:6px; }
+  .badge-green { color:var(--green); background:var(--green-light); padding:2px 7px; border-radius:50px; }
+  .badge-blue { color:var(--blue); background:var(--blue-light); padding:2px 7px; border-radius:50px; }
+
+  /* TABS */
+  .tabs { display:flex; gap:4px; background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:4px; margin-bottom:20px; width:fit-content; }
+  .tab { padding:7px 16px; border-radius:7px; font-size:12px; font-weight:600; cursor:pointer; color:var(--muted); transition:all .2s; }
+  .tab.active { background:var(--white); color:var(--text); box-shadow:0 1px 4px rgba(0,0,0,0.08); }
+
+  /* NEWS TABLE */
+  .section-card { background:var(--white); border:1px solid var(--border); border-radius:14px; overflow:hidden; margin-bottom:20px; }
+  .section-header { padding:16px 20px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+  .section-header h3 { font-family:'Nunito',sans-serif; font-weight:800; font-size:14px; }
+  .btn-sm { background:var(--blue-light); color:var(--blue); border:none; border-radius:6px; padding:6px 14px; font-size:11px; font-weight:700; cursor:pointer; }
+
+  table { width:100%; border-collapse:collapse; }
+  th { padding:10px 20px; text-align:left; font-size:10px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px; background:var(--bg); border-bottom:1px solid var(--border); }
+  td { padding:14px 20px; font-size:13px; border-bottom:1px solid var(--border); vertical-align:middle; }
+  tr:last-child td { border-bottom:none; }
+  tr:hover td { background:#f8faff; }
+
+  .status-pill { display:inline-flex; align-items:center; gap:4px; padding:3px 10px; border-radius:50px; font-size:11px; font-weight:700; }
+  .status-pill::before { content:''; width:5px; height:5px; border-radius:50%; }
+  .pill-green { background:var(--green-light); color:var(--green); }
+  .pill-green::before { background:var(--green); }
+  .pill-yellow { background:var(--yellow-light, #fef9c3); color:#92400e; }
+  .pill-yellow::before { background:var(--yellow); }
+  .pill-red { background:var(--red-light); color:var(--red); }
+  .pill-red::before { background:var(--red); }
+
+  .action-btns { display:flex; gap:6px; }
+  .btn-edit { background:var(--blue-light); color:var(--blue); border:none; border-radius:6px; padding:5px 10px; font-size:11px; font-weight:600; cursor:pointer; }
+  .btn-del { background:var(--red-light); color:var(--red); border:none; border-radius:6px; padding:5px 10px; font-size:11px; font-weight:600; cursor:pointer; }
+
+  /* GRID ACTIVITÉS */
+  .acts-admin { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; padding:16px 20px; }
+  .act-admin-card { border:1px solid var(--border); border-radius:12px; padding:16px; display:flex; gap:14px; align-items:center; cursor:pointer; transition:border-color .2s; }
+  .act-admin-card:hover { border-color:var(--blue); }
+  .act-admin-icon { width:40px; height:40px; border-radius:10px; background:var(--blue-light); display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
+  .act-admin-name { font-size:13px; font-weight:700; color:var(--text); margin-bottom:2px; }
+  .act-admin-count { font-size:11px; color:var(--muted); }
+  .act-admin-toggle { margin-left:auto; flex-shrink:0; }
+  .toggle { width:36px; height:20px; border-radius:50px; position:relative; cursor:pointer; transition:background .2s; }
+  .toggle.on { background:var(--blue); }
+  .toggle.off { background:#d1d5db; }
+  .toggle::after { content:''; position:absolute; width:16px; height:16px; border-radius:50%; background:#fff; top:2px; transition:left .2s; box-shadow:0 1px 3px rgba(0,0,0,0.15); }
+  .toggle.on::after { left:18px; }
+  .toggle.off::after { left:2px; }
+
+  /* FORM PANEL */
+  .form-panel { background:var(--white); border:1px solid var(--border); border-radius:14px; padding:20px; margin-bottom:20px; }
+  .form-panel h3 { font-family:'Nunito',sans-serif; font-weight:800; font-size:14px; margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid var(--border); }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px; }
+  .form-group { display:flex; flex-direction:column; gap:5px; margin-bottom:12px; }
+  .form-group label { font-size:11px; font-weight:700; color:var(--muted); }
+  .form-group input, .form-group select, .form-group textarea { background:var(--bg); border:1.5px solid var(--border); color:var(--text); padding:10px 13px; border-radius:8px; font-family:'Nunito Sans',sans-serif; font-size:13px; outline:none; }
+  .form-group input:focus { border-color:var(--blue); }
+  .form-group textarea { min-height:80px; resize:vertical; }
+  .form-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:4px; }
+  .btn-save { background:var(--blue); color:#fff; border:none; border-radius:8px; padding:10px 24px; font-size:13px; font-weight:700; cursor:pointer; font-family:'Nunito',sans-serif; }
+  .btn-cancel { background:none; border:1px solid var(--border); color:var(--muted); border-radius:8px; padding:10px 20px; font-size:13px; cursor:pointer; }
+
+  @media(max-width:900px){
+    .layout { grid-template-columns:1fr; }
+    .sidebar { display:none; }
+    .stats-row { grid-template-columns:1fr 1fr; }
+    .acts-admin { grid-template-columns:1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-bug">🦗</div>
+      <div class="sidebar-name">Los <span>Sautaprats</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">Principal</div>
+      <div class="nav-item active"><span class="nav-item-icon">📊</span><span class="nav-item-label">Tableau de bord</span></div>
+      <div class="nav-item"><span class="nav-item-icon">📰</span><span class="nav-item-label">Actualités</span><span class="nav-item-badge">2</span></div>
+      <div class="nav-item"><span class="nav-item-icon">🤸</span><span class="nav-item-label">Activités</span></div>
+      <div class="nav-item"><span class="nav-item-icon">📅</span><span class="nav-item-label">Planning & Horaires</span></div>
+      <div class="nav-item"><span class="nav-item-icon">💰</span><span class="nav-item-label">Tarifs</span></div>
+      <div class="nav-section">Communication</div>
+      <div class="nav-item"><span class="nav-item-icon">📸</span><span class="nav-item-label">Galerie photos</span></div>
+      <div class="nav-item"><span class="nav-item-icon">🤝</span><span class="nav-item-label">Partenaires</span></div>
+      <div class="nav-item"><span class="nav-item-icon">✉️</span><span class="nav-item-label">Messages reçus</span><span class="nav-item-badge">5</span></div>
+      <div class="nav-section">Club</div>
+      <div class="nav-item"><span class="nav-item-icon">⚙️</span><span class="nav-item-label">Paramètres</span></div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar">LS</div>
+        <div><div class="sidebar-user-name">Admin club</div><div class="sidebar-user-role">Gestionnaire</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="topbar">
+      <div class="topbar-title">Tableau de bord</div>
+      <div class="topbar-right">
+        <button class="btn-preview">👁 Voir le site</button>
+        <button class="btn-add">＋ Nouvelle actualité</button>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- STATS -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-card-label">Activités en ligne</div>
+          <div class="stat-card-num">15</div>
+          <div class="stat-card-sub">sur 15 configurées</div>
+          <div><span class="stat-card-badge badge-green">✓ Tout actif</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Actualités publiées</div>
+          <div class="stat-card-num">3</div>
+          <div class="stat-card-sub">dont 1 en brouillon</div>
+          <div><span class="stat-card-badge badge-blue">2 en cours</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Messages reçus</div>
+          <div class="stat-card-num">5</div>
+          <div class="stat-card-sub">non lus ce mois</div>
+          <div><span class="stat-card-badge badge-green">À traiter</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Dernière modif.</div>
+          <div class="stat-card-num" style="font-size:1.1rem">Aujourd'hui</div>
+          <div class="stat-card-sub">Tarifs mis à jour</div>
+          <div><span class="stat-card-badge badge-green">✓ En ligne</span></div>
+        </div>
+      </div>
+
+      <!-- TABS -->
+      <div class="tabs">
+        <div class="tab active">Actualités</div>
+        <div class="tab">Activités</div>
+        <div class="tab">Planning</div>
+        <div class="tab">Messages</div>
+      </div>
+
+      <!-- FORM AJOUT ACTU -->
+      <div class="form-panel">
+        <h3>✏️ Nouvelle actualité</h3>
+        <div class="form-row">
+          <div class="form-group"><label>Titre</label><input type="text" placeholder="Ex : Mini stages de Pâques 2025" value="Mini stages Pâques — inscriptions ouvertes !"></div>
+          <div class="form-group"><label>Catégorie</label><select><option selected>Événement</option><option>Inscription</option><option>Résultat sportif</option><option>Information club</option></select></div>
+        </div>
+        <div class="form-group"><label>Contenu</label><textarea>Pendant les vacances de Pâques, minis stages de sport acrobatique à partir de 3 ans. Salle climatisée, garderie possible. Ouverts à tous, valides ou en situation de handicap.</textarea></div>
+        <div class="form-row">
+          <div class="form-group"><label>Date de publication</label><input type="date" value="2025-04-01"></div>
+          <div class="form-group"><label>Statut</label><select><option>Publié</option><option>Brouillon</option></select></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-cancel">Annuler</button>
+          <button class="btn-save">💾 Publier l'actualité</button>
+        </div>
+      </div>
+
+      <!-- TABLE ACTUS -->
+      <div class="section-card">
+        <div class="section-header">
+          <h3>Actualités récentes</h3>
+          <button class="btn-sm">Voir tout</button>
+        </div>
+        <table>
+          <thead><tr><th>Titre</th><th>Catégorie</th><th>Date</th><th>Statut</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Mini stages Pâques — inscriptions ouvertes !</strong></td>
+              <td>Événement</td>
+              <td>01/04/2025</td>
+              <td><span class="status-pill pill-green">Publié</span></td>
+              <td><div class="action-btns"><button class="btn-edit">✏️ Modifier</button><button class="btn-del">🗑</button></div></td>
+            </tr>
+            <tr>
+              <td><strong>Résultats compétition trampoline régionale</strong></td>
+              <td>Résultat sportif</td>
+              <td>18/03/2025</td>
+              <td><span class="status-pill pill-green">Publié</span></td>
+              <td><div class="action-btns"><button class="btn-edit">✏️ Modifier</button><button class="btn-del">🗑</button></div></td>
+            </tr>
+            <tr>
+              <td><strong>Inscriptions saison 2025-2026</strong></td>
+              <td>Inscription</td>
+              <td>01/06/2025</td>
+              <td><span class="status-pill pill-yellow">Brouillon</span></td>
+              <td><div class="action-btns"><button class="btn-edit">✏️ Modifier</button><button class="btn-del">🗑</button></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ACTIVITÉS TOGGLE -->
+      <div class="section-card">
+        <div class="section-header">
+          <h3>Activités — affichage sur le site</h3>
+          <button class="btn-sm">＋ Ajouter une activité</button>
+        </div>
+        <div class="acts-admin">
+          <div class="act-admin-card"><div class="act-admin-icon">🤸</div><div><div class="act-admin-name">Trampoline</div><div class="act-admin-count">4 niveaux · Dès 4 ans</div></div><div class="act-admin-toggle"><div class="toggle on"></div></div></div>
+          <div class="act-admin-card"><div class="act-admin-icon">🏃</div><div><div class="act-admin-name">Tumbling</div><div class="act-admin-count">2 niveaux · Débutant/initié</div></div><div class="act-admin-toggle"><div class="toggle on"></div></div></div>
+          <div class="act-admin-card"><div class="act-admin-icon">📣</div><div><div class="act-admin-name">Cheerleading</div><div class="act-admin-count">Tous niveaux</div></div><div class="act-admin-toggle"><div class="toggle on"></div></div></div>
+          <div class="act-admin-card"><div class="act-admin-icon">👶</div><div><div class="act-admin-name">Petite enfance</div><div class="act-admin-count">Dès 3 ans</div></div><div class="act-admin-toggle"><div class="toggle on"></div></div></div>
+          <div class="act-admin-card"><div class="act-admin-icon">💪</div><div><div class="act-admin-name">Gym & Fitness</div><div class="act-admin-count">Adultes</div></div><div class="act-admin-toggle"><div class="toggle on"></div></div></div>
+          <div class="act-admin-card"><div class="act-admin-icon">🎯</div><div><div class="act-admin-name">Sarbacane</div><div class="act-admin-count">Handisport adapté</div></div><div class="act-admin-toggle"><div class="toggle off"></div></div></div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script>
+document.querySelectorAll('.toggle').forEach(t => {
+  t.onclick = () => { t.classList.toggle('on'); t.classList.toggle('off'); };
+});
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.onclick = () => { document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); tab.classList.add('active'); };
+});
+</script>
+</body>
+</html>
